@@ -1,0 +1,46 @@
+---
+import "../styles/global.css";
+import { SiteNavbar } from "@/components/site-navbar";
+import { SiteFooter } from "@/components/site-footer";
+
+interface Props {
+  title?: string;
+  description?: string;
+  activePath?: string;
+}
+
+const {
+  title = "ZelloPOS — Aplikasi Kasir Offline-First Lintas Platform",
+  description = "Aplikasi Point of Sale (POS) modern berbasis offline-first untuk Windows dan Android. Dibangun dengan Tauri v2, React 19, Tailwind CSS v4, dan shadcn/ui.",
+  activePath = "/",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/zellopos-icon.svg" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#A3E60D" />
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("zellopos-theme");
+          if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col bg-background text-foreground selection:bg-[#A3E60D]/40 selection:text-[#284009]">
+    <SiteNavbar client:load activePath={activePath} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
