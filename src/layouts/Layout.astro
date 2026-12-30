@@ -2,18 +2,68 @@
 import "../styles/global.css";
 import { SiteNavbar } from "@/components/site-navbar";
 import { SiteFooter } from "@/components/site-footer";
+import { APP_INFO } from "@/data/zellopos";
 
 interface Props {
   title?: string;
   description?: string;
   activePath?: string;
+  image?: string;
+  keywords?: string;
 }
 
 const {
-  title = "ZelloPOS — Aplikasi Kasir Offline-First Lintas Platform",
-  description = "Aplikasi Point of Sale (POS) modern berbasis offline-first untuk Windows dan Android. Dibangun dengan Tauri v2, React 19, Tailwind CSS v4, dan shadcn/ui.",
+  title = "ZelloPOS — Aplikasi Kasir Offline-First untuk Windows & Android",
+  description = "ZelloPOS adalah aplikasi Point of Sale (POS) modern yang ringan, cepat, dan tetap jalan tanpa internet. Dukung printer thermal, barcode kamera, QRIS, multi-toko, dan sinkronisasi cloud otomatis.",
   activePath = "/",
+  image = "/Demo/screenshots/19_kasir_pos_keranjang.png",
+  keywords = "ZelloPOS, aplikasi kasir, POS offline, kasir UMKM, point of sale Indonesia, aplikasi kasir Windows, aplikasi kasir Android, printer thermal, QRIS, Parzello Tech",
 } = Astro.props;
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, "") ?? "https://zellopos.parzello.my.id";
+const canonicalUrl = `${siteOrigin}${activePath === "/" ? "/" : activePath}`;
+const ogImageUrl = image.startsWith("http") ? image : `${siteOrigin}${image}`;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteOrigin}/#organization`,
+      name: APP_INFO.publisher,
+      url: siteOrigin,
+      logo: `${siteOrigin}/zellopos-icon.svg`,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteOrigin}/#website`,
+      url: siteOrigin,
+      name: APP_INFO.name,
+      description,
+      inLanguage: ["id-ID", "en-US"],
+      publisher: { "@id": `${siteOrigin}/#organization` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: APP_INFO.name,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Windows 10, Windows 11, Android 8.0+",
+      softwareVersion: APP_INFO.version,
+      description,
+      url: siteOrigin,
+      downloadUrl: `${siteOrigin}/download`,
+      installUrl: APP_INFO.playStoreUrl,
+      screenshot: ogImageUrl,
+      image: ogImageUrl,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "IDR",
+      },
+      publisher: { "@id": `${siteOrigin}/#organization` },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -22,9 +72,39 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/zellopos-icon.svg" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#A3E60D" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap.xml" />
+
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content={APP_INFO.publisher} />
+    <meta name="application-name" content={APP_INFO.name} />
+    <meta name="apple-mobile-web-app-title" content={APP_INFO.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#A3E60D" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={APP_INFO.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content="Tampilan aplikasi kasir ZelloPOS" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content="Tampilan aplikasi kasir ZelloPOS" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
     <script is:inline>
       (() => {
         try {

@@ -235,6 +235,8 @@ export function AppShowcase() {
                   src={current.image}
                   alt={current.alt?.[lang] ?? current.windowTitle[lang]}
                   loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.01]"
                 />
               </button>
