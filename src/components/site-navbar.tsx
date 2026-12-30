@@ -1,24 +1,26 @@
 import * as React from "react";
-import { Download, Menu, Moon, Sun, X } from "lucide-react";
+import { Download, Globe, Menu, Moon, Sun, X } from "lucide-react";
 import { APP_INFO } from "@/data/zellopos";
+import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 interface SiteNavbarProps {
   activePath?: string;
 }
 
-const NAV_LINKS = [
-  { href: "/#fitur", label: "Fitur" },
-  { href: "/#tampilan", label: "Tampilan" },
-  { href: "/#offline-sync", label: "Offline-First" },
-  { href: "/#hardware", label: "Hardware" },
-  { href: "/download", label: "Download" },
-];
-
 export function SiteNavbar({ activePath = "/" }: SiteNavbarProps) {
+  const { lang, setLang, t } = useLang();
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [isDark, setIsDark] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
+
+  const navLinks = [
+    { href: "/#fitur", label: t("nav.features") },
+    { href: "/#tampilan", label: t("nav.screenshots") },
+    { href: "/#offline-sync", label: t("nav.offline") },
+    { href: "/#hardware", label: t("nav.hardware") },
+    { href: "/download", label: t("nav.download") },
+  ];
 
   React.useEffect(() => {
     setIsDark(document.documentElement.classList.contains("dark"));
@@ -64,8 +66,8 @@ export function SiteNavbar({ activePath = "/" }: SiteNavbarProps) {
           </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-1" aria-label="Navigasi utama">
-          {NAV_LINKS.map((link) => {
+        <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
+          {navLinks.map((link) => {
             const isActive =
               link.href === "/download" && activePath.startsWith("/download");
             return (
@@ -86,10 +88,45 @@ export function SiteNavbar({ activePath = "/" }: SiteNavbarProps) {
         </nav>
 
         <div className="flex items-center gap-2">
+          {/* Language Switcher */}
+          <div
+            role="group"
+            aria-label="Language switcher"
+            className="inline-flex h-9 items-center rounded-lg border border-border bg-background p-0.5 text-xs font-semibold"
+          >
+            <Globe className="mx-1.5 hidden sm:block size-3.5 text-muted-foreground" />
+            <button
+              type="button"
+              onClick={() => setLang("id")}
+              aria-pressed={lang === "id"}
+              className={cn(
+                "h-full rounded-md px-2 transition-colors",
+                lang === "id"
+                  ? "bg-[#A3E60D] text-[#284009]"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              ID
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang("en")}
+              aria-pressed={lang === "en"}
+              className={cn(
+                "h-full rounded-md px-2 transition-colors",
+                lang === "en"
+                  ? "bg-[#A3E60D] text-[#284009]"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              EN
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={isDark ? "Ubah ke mode terang" : "Ubah ke mode gelap"}
+            aria-label={isDark ? t("nav.themeToLight") : t("nav.themeToDark")}
             className="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
           >
             {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
@@ -100,13 +137,13 @@ export function SiteNavbar({ activePath = "/" }: SiteNavbarProps) {
             className="hidden sm:inline-flex h-9 items-center gap-2 rounded-lg bg-[#A3E60D] px-4 text-sm font-semibold text-[#284009] shadow-xs hover:bg-[#95d608] transition-all active:scale-[0.98]"
           >
             <Download className="size-4" />
-            Unduh Gratis
+            {t("nav.downloadCta")}
           </a>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label="Toggle menu navigasi"
+            aria-label={t("nav.toggleMenu")}
             className="inline-flex md:hidden size-9 items-center justify-center rounded-lg border border-border bg-background text-foreground hover:bg-muted"
           >
             {mobileOpen ? <X className="size-4" /> : <Menu className="size-4" />}
@@ -116,8 +153,8 @@ export function SiteNavbar({ activePath = "/" }: SiteNavbarProps) {
 
       {mobileOpen && (
         <div className="md:hidden border-t border-border bg-background px-4 py-4 shadow-lg">
-          <nav className="flex flex-col gap-1" aria-label="Navigasi mobile">
-            {NAV_LINKS.map((link) => (
+          <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
+            {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -139,7 +176,7 @@ export function SiteNavbar({ activePath = "/" }: SiteNavbarProps) {
               className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#A3E60D] px-4 text-sm font-semibold text-[#284009] hover:bg-[#95d608]"
             >
               <Download className="size-4" />
-              Unduh ZelloPOS v{APP_INFO.version}
+              {t("nav.downloadCtaMobile")}
             </a>
           </div>
         </div>

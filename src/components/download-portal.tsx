@@ -11,11 +11,14 @@ import {
 import { APP_INFO, CHANGELOG_V010, DOWNLOADS, type DownloadItem } from "@/data/zellopos";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 type TabFilter = "all" | "windows" | "android";
 
 export function DownloadPortal() {
+  const { lang } = useLang();
+  const isEn = lang === "en";
   const [filter, setFilter] = React.useState<TabFilter>("all");
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
 
@@ -37,7 +40,7 @@ export function DownloadPortal() {
           <div className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-border bg-muted/40 p-1">
             {(
               [
-                { id: "all", label: "Semua Platform" },
+                { id: "all", label: isEn ? "All Platforms" : "Semua Platform" },
                 { id: "windows", label: "Windows" },
                 { id: "android", label: "Android (Google Play)" },
               ] as const
@@ -86,7 +89,7 @@ export function DownloadPortal() {
                         </div>
                         <div>
                           <Badge variant="lime" className="mb-1">
-                            Direkomendasikan · v{APP_INFO.version}
+                            {isEn ? "Recommended" : "Direkomendasikan"} · v{APP_INFO.version}
                           </Badge>
                           <h2 className="text-xl font-bold tracking-tight">
                             {item.title}
@@ -101,15 +104,15 @@ export function DownloadPortal() {
 
                     <div className="mt-5 grid grid-cols-3 gap-2 rounded-xl border border-border bg-muted/40 p-3 text-xs">
                       <div>
-                        <span className="block text-muted-foreground">Format</span>
+                        <span className="block text-muted-foreground">{isEn ? "Format" : "Format"}</span>
                         <span className="font-bold text-foreground">{item.format}</span>
                       </div>
                       <div>
-                        <span className="block text-muted-foreground">Ukuran</span>
+                        <span className="block text-muted-foreground">{isEn ? "Size" : "Ukuran"}</span>
                         <span className="font-bold text-foreground">{item.size}</span>
                       </div>
                       <div>
-                        <span className="block text-muted-foreground">Arsitektur</span>
+                        <span className="block text-muted-foreground">{isEn ? "Arch" : "Arsitektur"}</span>
                         <span className="font-bold text-foreground">{item.arch.split(" ")[0]}</span>
                       </div>
                     </div>
@@ -125,12 +128,12 @@ export function DownloadPortal() {
                       {isWindows ? (
                         <>
                           <Download className="size-4" />
-                          Unduh {item.format} ({item.size})
+                          {isEn ? `Download ${item.format}` : `Unduh ${item.format}`} ({item.size})
                         </>
                       ) : (
                         <>
                           <ExternalLink className="size-4" />
-                          Buka di Google Play Store
+                          {isEn ? "Open on Google Play Store" : "Buka di Google Play Store"}
                         </>
                       )}
                     </a>
@@ -162,8 +165,10 @@ export function DownloadPortal() {
         {/* All Matching Artifacts Grid */}
         <h3 className="text-lg font-bold tracking-tight mb-4">
           {filter === "all"
-            ? "Semua Paket & Varian Build"
-            : `Varian Build — ${filter === "windows" ? "Windows" : "Android"}`}
+            ? isEn
+              ? "All Packages & Build Variants"
+              : "Semua Paket & Varian Build"
+            : `${isEn ? "Build Variants" : "Varian Build"} — ${filter === "windows" ? "Windows" : "Android"}`}
         </h3>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {visibleItems.map((item) => (
@@ -180,14 +185,18 @@ export function DownloadPortal() {
       {/* Install Guide & System Requirements */}
       <section id="panduan" className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7 space-y-4">
-          <h3 className="text-xl font-bold tracking-tight">Panduan Instalasi Singkat</h3>
+          <h3 className="text-xl font-bold tracking-tight">
+            {isEn ? "Quick Install Guide" : "Panduan Instalasi Singkat"}
+          </h3>
           <div className="grid gap-4 sm:grid-cols-2">
             <Card>
               <CardHeader className="pb-3">
                 <div className="mb-2 flex size-9 items-center justify-center rounded-lg bg-[#F2FBE0] text-[#35530e] border border-[#A3E60D]/60 dark:bg-[#A3E60D]/15 dark:text-[#d7f77f]">
                   <Monitor className="size-4" />
                 </div>
-                <CardTitle className="text-base">Instalasi Windows</CardTitle>
+                <CardTitle className="text-base">
+                  {isEn ? "Windows Installation" : "Instalasi Windows"}
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <ol className="space-y-2.5 text-xs text-muted-foreground list-decimal list-inside leading-relaxed">
@@ -213,7 +222,9 @@ export function DownloadPortal() {
                 <div className="mb-2 flex size-9 items-center justify-center rounded-lg bg-[#F2FBE0] text-[#35530e] border border-[#A3E60D]/60 dark:bg-[#A3E60D]/15 dark:text-[#d7f77f]">
                   <Smartphone className="size-4" />
                 </div>
-                <CardTitle className="text-base">Instalasi Android</CardTitle>
+                <CardTitle className="text-base">
+                  {isEn ? "Android Installation" : "Instalasi Android"}
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <ol className="space-y-2.5 text-xs text-muted-foreground list-decimal list-inside leading-relaxed">
@@ -249,9 +260,13 @@ export function DownloadPortal() {
               <div className="mb-2 flex size-9 items-center justify-center rounded-lg bg-muted text-foreground">
                 <ShieldCheck className="size-4" />
               </div>
-              <CardTitle className="text-base">Kebutuhan Sistem Minimum</CardTitle>
+              <CardTitle className="text-base">
+                {isEn ? "Minimum System Requirements" : "Kebutuhan Sistem Minimum"}
+              </CardTitle>
               <CardDescription>
-                Ringan karena ditenagai Rust &amp; Tauri v2, bukan Electron.
+                {isEn
+                  ? "Lightweight native build designed for everyday cashier hardware."
+                  : "Ringan dan responsif di perangkat kasir standar."}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 text-xs">
@@ -282,9 +297,13 @@ export function DownloadPortal() {
       <section id="changelog" className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-xl font-bold tracking-tight">Catatan Rilis v{APP_INFO.version}</h3>
+            <h3 className="text-xl font-bold tracking-tight">
+              {isEn ? `Release Notes v${APP_INFO.version}` : `Catatan Rilis v${APP_INFO.version}`}
+            </h3>
             <p className="text-sm text-muted-foreground">
-              Ringkasan pembaruan terbaru dari repositori ZelloPOS-Tauri.
+              {isEn
+                ? "Highlights from the latest ZelloPOS release."
+                : "Ringkasan pembaruan terbaru pada ZelloPOS."}
             </p>
           </div>
           <Badge variant="lime">v{APP_INFO.version} · Latest</Badge>

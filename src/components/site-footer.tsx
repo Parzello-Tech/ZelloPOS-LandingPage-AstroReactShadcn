@@ -1,7 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
 import { APP_INFO } from "@/data/zellopos";
+import { useLang } from "@/lib/i18n";
 
 export function SiteFooter() {
+  const { t } = useLang();
+
   return (
     <footer className="border-t border-border bg-muted/30">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
@@ -18,9 +21,7 @@ export function SiteFooter() {
               </span>
             </a>
             <p className="max-w-sm text-sm text-muted-foreground leading-relaxed">
-              Aplikasi Point of Sale (POS) lintas platform yang ringan dan offline-first
-              untuk Windows dan Android. Transaksi tetap jalan saat offline, otomatis
-              sinkron ke cloud saat kembali terhubung.
+              {t("footer.tagline")}
             </p>
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <span className="inline-block size-2 rounded-full bg-[#A3E60D]" />
@@ -32,27 +33,27 @@ export function SiteFooter() {
 
           <div className="md:col-span-2 space-y-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Produk
+              {t("footer.colProduct")}
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <a href="/#fitur" className="text-foreground/80 hover:text-foreground transition-colors">
-                  Fitur Utama
+                  {t("footer.linkFeatures")}
                 </a>
               </li>
               <li>
                 <a href="/#offline-sync" className="text-foreground/80 hover:text-foreground transition-colors">
-                  Offline-First
+                  {t("footer.linkOffline")}
                 </a>
               </li>
               <li>
                 <a href="/#hardware" className="text-foreground/80 hover:text-foreground transition-colors">
-                  Hardware & Struk
+                  {t("footer.linkHardware")}
                 </a>
               </li>
               <li>
                 <a href="/#tampilan" className="text-foreground/80 hover:text-foreground transition-colors">
-                  Tampilan Aplikasi
+                  {t("footer.linkScreens")}
                 </a>
               </li>
             </ul>
@@ -60,17 +61,17 @@ export function SiteFooter() {
 
           <div className="md:col-span-3 space-y-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Unduhan
+              {t("footer.colDownloads")}
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <a href="/download#windows" className="text-foreground/80 hover:text-foreground transition-colors">
-                  Windows Installer
+                  {t("footer.linkWinInstaller")}
                 </a>
               </li>
               <li>
                 <a href="/download#win-portable" className="text-foreground/80 hover:text-foreground transition-colors">
-                  Windows Portable
+                  {t("footer.linkWinPortable")}
                 </a>
               </li>
               <li>
@@ -80,13 +81,13 @@ export function SiteFooter() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-foreground/80 hover:text-foreground transition-colors"
                 >
-                  Android (Google Play)
+                  {t("footer.linkAndroid")}
                   <ArrowUpRight className="size-3 text-muted-foreground" />
                 </a>
               </li>
               <li>
                 <a href="/download#panduan" className="text-foreground/80 hover:text-foreground transition-colors">
-                  Panduan Instalasi
+                  {t("footer.linkGuide")}
                 </a>
               </li>
             </ul>
@@ -94,17 +95,17 @@ export function SiteFooter() {
 
           <div className="md:col-span-2 space-y-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Rilis
+              {t("footer.colRelease")}
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <a href="/download#changelog" className="text-foreground/80 hover:text-foreground transition-colors">
-                  Catatan Rilis
+                  {t("footer.linkChangelog")}
                 </a>
               </li>
               <li>
                 <a href="/download#windows" className="text-foreground/80 hover:text-foreground transition-colors">
-                  Windows MSI
+                  {t("footer.linkWinMsi")}
                 </a>
               </li>
             </ul>
@@ -112,8 +113,8 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} {APP_INFO.publisher}. Dibangun untuk UMKM, ritel, dan F&amp;B Indonesia.</p>
-          <p>Cepat · Ringan · Offline-First</p>
+          <p>© {new Date().getFullYear()} {APP_INFO.publisher}. {t("footer.copyright")}</p>
+          <p>{t("footer.motto")}</p>
         </div>
       </div>
     </footer>

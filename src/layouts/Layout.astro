@@ -32,6 +32,11 @@ const {
           if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
             document.documentElement.classList.add("dark");
           }
+          const savedLang = localStorage.getItem("zellopos-lang");
+          if (savedLang === "en" || savedLang === "id") {
+            document.documentElement.lang = savedLang;
+            document.documentElement.dataset.lang = savedLang;
+          }
         } catch {}
       })();
     </script>
@@ -41,6 +46,6 @@ const {
     <main class="flex-1">
       <slot />
     </main>
-    <SiteFooter />
+    <SiteFooter client:load />
   </body>
 </html>
