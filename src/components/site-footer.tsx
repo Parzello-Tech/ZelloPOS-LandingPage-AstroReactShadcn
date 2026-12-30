@@ -1,5 +1,4 @@
 import { ArrowUpRight } from "lucide-react";
-import { GitHubIcon } from "@/components/github-icon";
 import { APP_INFO } from "@/data/zellopos";
 
 export function SiteFooter() {
@@ -19,9 +18,9 @@ export function SiteFooter() {
               </span>
             </a>
             <p className="max-w-sm text-sm text-muted-foreground leading-relaxed">
-              Aplikasi Point of Sale (POS) lintas platform berbasis offline-first
-              untuk Windows dan Android. Cepat di kasir, aman di SQLite lokal,
-              otomatis sinkron ke Supabase saat online.
+              Aplikasi Point of Sale (POS) lintas platform yang ringan dan offline-first
+              untuk Windows dan Android. Transaksi tetap jalan saat offline, otomatis
+              sinkron ke cloud saat kembali terhubung.
             </p>
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <span className="inline-block size-2 rounded-full bg-[#A3E60D]" />
@@ -52,31 +51,37 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a href="/#teknologi" className="text-foreground/80 hover:text-foreground transition-colors">
-                  Tech Stack
+                <a href="/#tampilan" className="text-foreground/80 hover:text-foreground transition-colors">
+                  Tampilan Aplikasi
                 </a>
               </li>
             </ul>
           </div>
 
-          <div className="md:col-span-2 space-y-3">
+          <div className="md:col-span-3 space-y-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Unduhan
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <a href="/download#windows" className="text-foreground/80 hover:text-foreground transition-colors">
-                  Windows (.exe / .msi)
+                  Windows Installer
                 </a>
               </li>
               <li>
-                <a href="/download#android" className="text-foreground/80 hover:text-foreground transition-colors">
-                  Android (.apk)
+                <a href="/download#win-portable" className="text-foreground/80 hover:text-foreground transition-colors">
+                  Windows Portable
                 </a>
               </li>
               <li>
-                <a href="/download#changelog" className="text-foreground/80 hover:text-foreground transition-colors">
-                  Catatan Rilis
+                <a
+                  href={APP_INFO.playStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-foreground/80 hover:text-foreground transition-colors"
+                >
+                  Android (Google Play)
+                  <ArrowUpRight className="size-3 text-muted-foreground" />
                 </a>
               </li>
               <li>
@@ -87,32 +92,19 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
+          <div className="md:col-span-2 space-y-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Developer
+              Rilis
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <a
-                  href={APP_INFO.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-foreground/80 hover:text-foreground transition-colors"
-                >
-                  <GitHubIcon className="size-3.5" />
-                  ZelloPOS-Tauri
-                  <ArrowUpRight className="size-3 text-muted-foreground" />
+                <a href="/download#changelog" className="text-foreground/80 hover:text-foreground transition-colors">
+                  Catatan Rilis
                 </a>
               </li>
               <li>
-                <a
-                  href={APP_INFO.releasesUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-foreground/80 hover:text-foreground transition-colors"
-                >
-                  GitHub Releases
-                  <ArrowUpRight className="size-3 text-muted-foreground" />
+                <a href="/download#windows" className="text-foreground/80 hover:text-foreground transition-colors">
+                  Windows MSI
                 </a>
               </li>
             </ul>
@@ -121,7 +113,7 @@ export function SiteFooter() {
 
         <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between text-xs text-muted-foreground">
           <p>© {new Date().getFullYear()} {APP_INFO.publisher}. Dibangun untuk UMKM, ritel, dan F&amp;B Indonesia.</p>
-          <p>Ditenagai Tauri v2 · React 19 · Tailwind CSS v4 · shadcn/ui</p>
+          <p>Cepat · Ringan · Offline-First</p>
         </div>
       </div>
     </footer>

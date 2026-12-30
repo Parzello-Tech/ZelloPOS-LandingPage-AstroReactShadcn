@@ -4,7 +4,10 @@ import { AppShowcase } from "@/components/app-showcase";
 import { HardwarePreview } from "@/components/hardware-preview";
 import { ScreenshotGallery } from "@/components/screenshot-gallery";
 import { APP_INFO } from "@/data/zellopos";
-import { GitHubIcon } from "@/components/github-icon";
+import {
+  AndroidIcon,
+  WindowsIcon,
+} from "@/components/platform-icons";
 import {
   ArrowRight,
   BarChart3,
@@ -64,42 +67,69 @@ import {
 
         <p class="mt-6 text-base text-muted-foreground sm:text-lg leading-relaxed max-w-2xl mx-auto">
           <strong class="text-foreground">ZelloPOS</strong> adalah aplikasi Point of Sale
-          lintas platform berbasis <strong class="text-foreground">Tauri v2 (Rust)</strong> dan{" "}
-          <strong class="text-foreground">SQLite lokal</strong>. Transaksi super cepat,
-          dukung printer thermal &amp; barcode kamera, serta sinkronisasi otomatis ke cloud saat kembali online.
+          lintas platform yang <strong class="text-foreground">ringan, cepat, dan offline-first</strong>.
+          Transaksi tetap jalan meski sinyal hilang, dukung printer thermal &amp; barcode kamera,
+          serta sinkronisasi otomatis ke cloud saat kembali online.
         </p>
 
-        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+        {/* All-Platform Download Buttons */}
+        <div class="mt-8 grid grid-cols-1 gap-2.5 sm:grid-cols-3 max-w-2xl mx-auto">
           <a
-            href="/download"
-            className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#A3E60D] px-7 text-sm font-bold text-[#284009] shadow-md shadow-[#A3E60D]/25 hover:bg-[#95d608] transition-all active:scale-[0.98]"
+            href="/download#windows"
+            class="group flex items-center justify-between gap-2.5 rounded-xl bg-[#A3E60D] px-4 py-3 text-left text-[#284009] shadow-md shadow-[#A3E60D]/25 hover:bg-[#95d608] transition-all active:scale-[0.98]"
           >
-            <Download className="size-4" />
-            Unduh Gratis — v{APP_INFO.version}
+            <div class="flex items-center gap-2.5 min-w-0">
+              <WindowsIcon className="size-5 shrink-0" />
+              <div class="min-w-0 leading-tight">
+                <p class="text-sm font-bold truncate">Windows Installer</p>
+                <p class="text-[11px] font-medium opacity-80">.EXE Setup · 2.94 MB</p>
+              </div>
+            </div>
+            <Download className="size-4 shrink-0 opacity-80 transition-transform group-hover:translate-y-0.5" />
           </a>
+
           <a
-            href={APP_INFO.repoUrl}
+            href="/download#win-portable"
+            class="group flex items-center justify-between gap-2.5 rounded-xl border border-border bg-card px-4 py-3 text-left text-foreground shadow-2xs hover:border-[#A3E60D]/80 hover:bg-muted/60 transition-all active:scale-[0.98]"
+          >
+            <div class="flex items-center gap-2.5 min-w-0">
+              <WindowsIcon className="size-5 shrink-0 text-[#5e8a00] dark:text-[#A3E60D]" />
+              <div class="min-w-0 leading-tight">
+                <p class="text-sm font-bold truncate">Windows Portable</p>
+                <p class="text-[11px] font-medium text-muted-foreground">Tanpa instal · 7.38 MB</p>
+              </div>
+            </div>
+            <Download className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-y-0.5" />
+          </a>
+
+          <a
+            href={APP_INFO.playStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-border bg-background px-6 text-sm font-semibold text-foreground shadow-2xs hover:bg-muted transition-all"
+            class="group flex items-center justify-between gap-2.5 rounded-xl border border-border bg-foreground px-4 py-3 text-left text-background shadow-sm hover:opacity-90 transition-all active:scale-[0.98]"
           >
-            <GitHubIcon className="size-4" />
-            Lihat di GitHub
+            <div class="flex items-center gap-2.5 min-w-0">
+              <AndroidIcon className="size-5 shrink-0 text-[#A3E60D]" />
+              <div class="min-w-0 leading-tight">
+                <p class="text-sm font-bold truncate">Android</p>
+                <p class="text-[11px] font-medium opacity-75">Google Play Store</p>
+              </div>
+            </div>
+            <ArrowRight className="size-4 shrink-0 opacity-80 transition-transform group-hover:translate-x-0.5" />
           </a>
         </div>
 
-        <div class="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
-          <span class="inline-flex items-center gap-1.5">
-            <Monitor className="size-3.5 text-[#5e8a00] dark:text-[#A3E60D]" />
-            Windows 10/11 (2.94 MB)
-          </span>
-          <span class="inline-flex items-center gap-1.5">
-            <Smartphone className="size-3.5 text-[#5e8a00] dark:text-[#A3E60D]" />
-            Android Universal APK
-          </span>
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
+          <a
+            href="/download#windows"
+            class="hover:text-foreground transition-colors underline decoration-border underline-offset-4 hover:decoration-[#A3E60D]"
+          >
+            Opsi lain: Windows MSI (3.86 MB)
+          </a>
+          <span class="hidden sm:inline text-border">•</span>
           <span class="inline-flex items-center gap-1.5">
             <WifiOff className="size-3.5 text-[#5e8a00] dark:text-[#A3E60D]" />
-            100% SQLite Offline-First
+            100% Tetap Jalan Offline
           </span>
         </div>
       </div>
@@ -118,13 +148,13 @@ import {
         <div class="space-y-1">
           <p class="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">2.94 MB</p>
           <p class="text-xs sm:text-sm text-muted-foreground">
-            Ukuran installer Windows NSIS (tanpa bloat Electron)
+            Installer Windows super ringan &amp; cepat dipasang
           </p>
         </div>
         <div class="space-y-1">
           <p class="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">Offline-First</p>
           <p class="text-xs sm:text-sm text-muted-foreground">
-            SQLite lokal jadi sumber utama saat sinyal hilang
+            Data tersimpan aman di perangkat saat sinyal hilang
           </p>
         </div>
         <div class="space-y-1">
@@ -136,7 +166,7 @@ import {
         <div class="space-y-1">
           <p class="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">Realtime</p>
           <p class="text-xs sm:text-sm text-muted-foreground">
-            Sinkronisasi instan ke Supabase dengan outbox queue
+            Sinkronisasi otomatis ke cloud saat kembali online
           </p>
         </div>
       </div>
@@ -227,7 +257,7 @@ import {
         <h3 class="text-lg font-bold tracking-tight">Dashboard &amp; Laporan Ekspor</h3>
         <p class="mt-2 text-sm text-muted-foreground leading-relaxed">
           Pantau omzet harian, produk terlaris, dan rekap metode pembayaran dengan grafik
-          Recharts serta dukungan ekspor data untuk pembukuan.
+          interaktif serta dukungan ekspor data untuk pembukuan.
         </p>
       </article>
     </div>
@@ -267,23 +297,22 @@ import {
             Internet mati di jam sibuk? Antrean kasir tidak berhenti.
           </h2>
           <p class="text-sm sm:text-base text-stone-400 leading-relaxed">
-            Setiap transaksi, mutasi stok, dan bukti transfer ditulis langsung ke
-            <strong class="text-white">SQLite lokal</strong> sebagai sumber kebenaran utama.
-            Saat koneksi tersedia, antrean outbox langsung dikirim ke{" "}
-            <strong class="text-white">Supabase</strong> secara realtime tanpa duplikasi.
+            Setiap transaksi, mutasi stok, dan bukti transfer langsung tersimpan aman di
+            <strong class="text-white">perangkat Anda</strong>. Begitu koneksi kembali,
+            semua data otomatis terkirim ke <strong class="text-white">cloud</strong> secara realtime tanpa duplikasi.
           </p>
           <ul class="space-y-2.5 text-sm text-stone-300">
             <li class="flex items-center gap-2.5">
               <ShieldCheck className="size-4 text-[#A3E60D] shrink-0" />
-              Anti-duplikasi dengan UUID &amp; idempotency key
+              Anti-duplikasi transaksi secara otomatis
             </li>
             <li class="flex items-center gap-2.5">
               <RefreshCw className="size-4 text-[#A3E60D] shrink-0" />
-              Retry otomatis dengan exponential backoff saat sinyal kembali
+              Kirim ulang otomatis saat koneksi kembali stabil
             </li>
             <li class="flex items-center gap-2.5">
               <Lock className="size-4 text-[#A3E60D] shrink-0" />
-              Monitor antrean sinkronisasi transparan langsung di dalam aplikasi
+              Pantau antrean sinkronisasi langsung dari dalam aplikasi
             </li>
           </ul>
         </div>
@@ -295,9 +324,9 @@ import {
                 <Database className="size-5" />
               </div>
               <p class="mt-4 text-xs font-mono text-[#A3E60D]">01 · LOKAL</p>
-              <h3 class="mt-1 text-base font-bold text-white">SQLite Transaksional</h3>
+              <h3 class="mt-1 text-base font-bold text-white">Simpan Instan</h3>
               <p class="mt-2 text-xs text-stone-400 leading-relaxed">
-                Simpan struk, potongan stok, pajak, dan lampiran instan tanpa menunggu server.
+                Catat struk, potongan stok, pajak, dan lampiran seketika tanpa menunggu internet.
               </p>
             </div>
 
@@ -306,9 +335,9 @@ import {
                 <Layers className="size-5" />
               </div>
               <p class="mt-4 text-xs font-mono text-[#d7f77f]">02 · ANTREAN</p>
-              <h3 class="mt-1 text-base font-bold text-white">Outbox Sync Queue</h3>
+              <h3 class="mt-1 text-base font-bold text-white">Antrean Otomatis</h3>
               <p class="mt-2 text-xs text-stone-300 leading-relaxed">
-                Event `tauri-pos-sync-enqueued` langsung memicu flush realtime ketika perangkat online.
+                Transaksi offline masuk antrean rapi dan langsung diproses begitu sinyal kembali.
               </p>
             </div>
 
@@ -317,9 +346,9 @@ import {
                 <CloudUpload className="size-5" />
               </div>
               <p class="mt-4 text-xs font-mono text-[#A3E60D]">03 · CLOUD</p>
-              <h3 class="mt-1 text-base font-bold text-white">Supabase &amp; Storage</h3>
+              <h3 class="mt-1 text-base font-bold text-white">Cloud Multi-Cabang</h3>
               <p class="mt-2 text-xs text-stone-400 leading-relaxed">
-                Data terpusat untuk multi-cabang, backup bukti transfer, &amp; akses struk publik.
+                Data terpusat untuk pantau banyak cabang, backup bukti bayar, &amp; struk online.
               </p>
             </div>
           </div>
@@ -388,7 +417,7 @@ import {
             <div>
               <h4 class="text-sm font-bold">Printer Thermal ESC/POS</h4>
               <p class="mt-1 text-xs text-muted-foreground leading-relaxed">
-                Koneksi USB, LAN (TCP/IP), dan Bluetooth dengan pratinjau &amp; kustomisasi template struk.
+                Koneksi USB, LAN, dan Bluetooth dengan pratinjau &amp; kustomisasi template struk.
               </p>
             </div>
           </div>
@@ -398,7 +427,7 @@ import {
             <div>
               <h4 class="text-sm font-bold">Scanner Barcode Ganda</h4>
               <p class="mt-1 text-xs text-muted-foreground leading-relaxed">
-                Dukung scanner fisik USB/Bluetooth (HID) dan pemindai kamera langsung di Android.
+                Dukung scanner fisik USB/Bluetooth dan pemindai kamera langsung di Android.
               </p>
             </div>
           </div>
@@ -418,7 +447,7 @@ import {
             <div>
               <h4 class="text-sm font-bold">Struk Online Tanpa Login</h4>
               <p class="mt-1 text-xs text-muted-foreground leading-relaxed">
-                Akses publik aman via RPC Supabase. Pelanggan tinggal scan QR Code dari struk.
+                Akses publik aman langsung dari QR Code pada struk — mudah disimpan atau dicetak.
               </p>
             </div>
           </div>
@@ -427,32 +456,27 @@ import {
     </div>
   </section>
 
-  <!-- TECH STACK -->
+  <!-- TECH HIGHLIGHTS -->
   <section id="teknologi" class="border-t border-border bg-muted/30">
-    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <div class="text-center max-w-xl mx-auto">
         <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">
-          Dibangun dengan Stack Modern &amp; Ringan
+          Ringan, Cepat &amp; Siap Dipakai Setiap Hari
         </h2>
         <p class="mt-2 text-sm text-muted-foreground">
-          Kombinasi kecepatan native Rust dengan fleksibilitas ekosistem React &amp; Tailwind.
+          Dibangun dengan teknologi modern pilihan agar tetap responsif di perangkat kasir standar.
         </p>
       </div>
 
-      <div class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div class="mt-8 grid gap-3 sm:grid-cols-3">
         {[
-          { name: "Tauri v2", role: "Shell & Backend Rust" },
-          { name: "React 19", role: "UI & Interaktivitas" },
-          { name: "Tailwind CSS v4", role: "Styling & Design Tokens" },
-          { name: "shadcn/ui", role: "Komponen Aksesibel" },
-          { name: "SQLite", role: "Database Offline Lokal" },
-          { name: "Supabase", role: "Cloud Sync & Storage" },
-          { name: "Space Grotesk", role: "Tipografi Modern" },
-          { name: "Recharts", role: "Analitik & Visualisasi" },
+          { name: "Tauri v2", role: "Aplikasi native super ringan (2.94 MB)" },
+          { name: "SQLite Lokal", role: "Tetap jalan cepat meski tanpa internet" },
+          { name: "Supabase Cloud", role: "Sinkronisasi aman antar cabang" },
         ].map((tech) => (
-          <div class="rounded-xl border border-border bg-card px-4 py-3.5 text-center transition-colors hover:border-[#A3E60D]/70">
+          <div class="rounded-xl border border-border bg-card px-5 py-4 text-center transition-colors hover:border-[#A3E60D]/70">
             <p class="text-sm font-bold text-foreground">{tech.name}</p>
-            <p class="mt-0.5 text-[11px] text-muted-foreground">{tech.role}</p>
+            <p class="mt-1 text-xs text-muted-foreground">{tech.role}</p>
           </div>
         ))}
       </div>
@@ -470,7 +494,7 @@ import {
           Siap pakai ZelloPOS di toko Anda?
         </h2>
         <p class="text-sm sm:text-base text-[#3d5c13] dark:text-[#d7f77f]/85 leading-relaxed">
-          Unduh installer Windows (NSIS, MSI, Portable) atau APK Android Universal v{APP_INFO.version}.
+          Unduh untuk Windows (Installer, Portable, atau MSI) maupun Android melalui Google Play Store.
           Ringan, cepat, dan langsung jalan secara offline.
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
@@ -479,16 +503,16 @@ import {
             class="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#284009] px-7 text-sm font-bold text-[#e7ffa6] hover:bg-[#1e3107] transition-all dark:bg-[#A3E60D] dark:text-[#284009] dark:hover:bg-[#95d608]"
           >
             <Download className="size-4" />
-            Buka Halaman Download
+            Unduh untuk Windows
           </a>
           <a
-            href={APP_INFO.repoUrl}
+            href={APP_INFO.playStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#35530e]/25 bg-white/70 px-6 text-sm font-semibold text-[#284009] hover:bg-white transition-all dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/15"
           >
-            <GitHubIcon className="size-4" />
-            Repositori GitHub
+            <AndroidIcon className="size-4" />
+            Google Play Store
           </a>
         </div>
       </div>

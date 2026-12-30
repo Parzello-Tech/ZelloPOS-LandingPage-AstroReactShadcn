@@ -4,6 +4,7 @@ export const APP_INFO = {
   version: "0.1.0",
   identifier: "com.parzello.pos",
   publisher: "Parzello Tech",
+  playStoreUrl: "https://play.google.com/store/apps/details?id=com.parzello.pos_mobile",
   repoUrl: "https://github.com/Parzello-Tech/ZelloPOS-Tauri",
   releasesUrl: "https://github.com/Parzello-Tech/ZelloPOS-Tauri/releases",
   receiptDemoUrl: "https://parzello-pos.vercel.app/receipt/",
@@ -11,7 +12,7 @@ export const APP_INFO = {
 
 export type DownloadItem = {
   id: string;
-  platform: "windows" | "android" | "other";
+  platform: "windows" | "android";
   title: string;
   subtitle: string;
   filename: string;
@@ -75,48 +76,18 @@ export const DOWNLOADS: DownloadItem[] = [
   {
     id: "android-apk",
     platform: "android",
-    title: "Android APK (Universal)",
+    title: "Android (Google Play)",
     subtitle: "Untuk smartphone & tablet Android kasir",
-    filename: "app-universal-release.apk",
-    size: "31.25 MB",
+    filename: "com.parzello.pos_mobile",
+    size: "Play Store",
     arch: "Universal (ARM64 / ARMv7)",
     recommended: true,
-    format: ".APK Release",
+    format: "Google Play",
     description:
-      "Build rilis universal dengan navigasi bawah khusus mobile, scanner barcode kamera, dan upload bukti transfer.",
-    pathInRepo: "src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk",
-    downloadUrl: "https://github.com/Parzello-Tech/ZelloPOS-Tauri/releases",
+      "Pasang resmi melalui Google Play Store untuk pembaruan otomatis, scanner barcode kamera, dan upload bukti transfer.",
+    pathInRepo: "https://play.google.com/store/apps/details?id=com.parzello.pos_mobile",
+    downloadUrl: "https://play.google.com/store/apps/details?id=com.parzello.pos_mobile",
     status: "ready",
-  },
-  {
-    id: "macos-dmg",
-    platform: "other",
-    title: "macOS (Apple Silicon & Intel)",
-    subtitle: "Build dari source code dengan Tauri v2",
-    filename: "ZelloPOS_0.1.0_universal.dmg",
-    size: "—",
-    arch: "ARM64 / x64",
-    format: ".DMG",
-    description:
-      "Belum tersedia binary rilis otomatis. Kode sumber mendukung target macOS via `npm run tauri build`.",
-    pathInRepo: "src-tauri/tauri.conf.json",
-    downloadUrl: "https://github.com/Parzello-Tech/ZelloPOS-Tauri",
-    status: "soon",
-  },
-  {
-    id: "linux-appimage",
-    platform: "other",
-    title: "Linux (AppImage / .deb)",
-    subtitle: "Build dari source code dengan Tauri v2",
-    filename: "ZelloPOS_0.1.0_amd64.AppImage",
-    size: "—",
-    arch: "x86_64",
-    format: ".AppImage",
-    description:
-      "Belum tersedia binary rilis otomatis. Dapat dikompilasi langsung di Linux dengan toolchain Rust & Tauri.",
-    pathInRepo: "src-tauri/tauri.conf.json",
-    downloadUrl: "https://github.com/Parzello-Tech/ZelloPOS-Tauri",
-    status: "soon",
   },
 ];
 

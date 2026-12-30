@@ -1,22 +1,19 @@
 import * as React from "react";
 import {
-  ArrowUpRight,
   Check,
   Copy,
   Download,
-  Laptop,
+  ExternalLink,
   Monitor,
   ShieldCheck,
   Smartphone,
-  Terminal,
 } from "lucide-react";
 import { APP_INFO, CHANGELOG_V010, DOWNLOADS, type DownloadItem } from "@/data/zellopos";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { GitHubIcon } from "@/components/github-icon";
 
-type TabFilter = "all" | "windows" | "android" | "other";
+type TabFilter = "all" | "windows" | "android";
 
 export function DownloadPortal() {
   const [filter, setFilter] = React.useState<TabFilter>("all");
@@ -42,8 +39,7 @@ export function DownloadPortal() {
               [
                 { id: "all", label: "Semua Platform" },
                 { id: "windows", label: "Windows" },
-                { id: "android", label: "Android" },
-                { id: "other", label: "macOS & Linux" },
+                { id: "android", label: "Android (Google Play)" },
               ] as const
             ).map((tab) => (
               <button
@@ -61,17 +57,6 @@ export function DownloadPortal() {
               </button>
             ))}
           </div>
-
-          <a
-            href={APP_INFO.releasesUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <GitHubIcon className="size-3.5" />
-            Lihat halaman GitHub Releases
-            <ArrowUpRight className="size-3.5" />
-          </a>
         </div>
 
         {/* Highlighted Recommended Cards */}
@@ -137,8 +122,17 @@ export function DownloadPortal() {
                       rel="noopener noreferrer"
                       className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#A3E60D] px-5 text-sm font-bold text-[#284009] shadow-sm shadow-[#A3E60D]/25 hover:bg-[#95d608] transition-all active:scale-[0.98]"
                     >
-                      <Download className="size-4" />
-                      Unduh {item.format} ({item.size})
+                      {isWindows ? (
+                        <>
+                          <Download className="size-4" />
+                          Unduh {item.format} ({item.size})
+                        </>
+                      ) : (
+                        <>
+                          <ExternalLink className="size-4" />
+                          Buka di Google Play Store
+                        </>
+                      )}
                     </a>
                     <button
                       type="button"
@@ -169,7 +163,7 @@ export function DownloadPortal() {
         <h3 className="text-lg font-bold tracking-tight mb-4">
           {filter === "all"
             ? "Semua Paket & Varian Build"
-            : `Varian Build — ${filter === "windows" ? "Windows" : filter === "android" ? "Android" : "macOS & Linux"}`}
+            : `Varian Build — ${filter === "windows" ? "Windows" : "Android"}`}
         </h3>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {visibleItems.map((item) => (
@@ -180,64 +174,6 @@ export function DownloadPortal() {
               onCopy={handleCopy}
             />
           ))}
-        </div>
-      </section>
-
-      {/* Source Build Box */}
-      <section className="rounded-2xl border border-border bg-stone-950 text-stone-100 p-6 sm:p-8 overflow-hidden">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-xl">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#A3E60D]">
-              <Terminal className="size-4" />
-              Build Sendiri dari Source Code
-            </div>
-            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-              Ingin mengompilasi langsung atau target macOS/Linux?
-            </h3>
-            <p className="text-sm text-stone-400 leading-relaxed">
-              Seluruh kode sumber ZelloPOS-Tauri tersedia di GitHub. Pastikan Node.js,
-              Rust toolchain, dan prasyarat Tauri v2 sudah terpasang.
-            </p>
-          </div>
-
-          <div className="w-full lg:w-auto lg:min-w-[380px] rounded-xl border border-white/10 bg-white/5 p-4 font-mono text-xs text-stone-200 relative">
-            <button
-              type="button"
-              onClick={() =>
-                handleCopy(
-                  "cli-build",
-                  "git clone https://github.com/Parzello-Tech/ZelloPOS-Tauri.git && cd ZelloPOS-Tauri && npm install && npm run tauri build"
-                )
-              }
-              className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/10 px-2 py-1 text-[10px] font-sans font-semibold text-white hover:bg-white/20 transition-colors"
-            >
-              {copiedId === "cli-build" ? (
-                <>
-                  <Check className="size-3 text-[#A3E60D]" />
-                  Disalin
-                </>
-              ) : (
-                <>
-                  <Copy className="size-3" />
-                  Salin
-                </>
-              )}
-            </button>
-            <div className="space-y-1.5 pr-16 overflow-x-auto">
-              <p>
-                <span className="text-[#A3E60D]">$</span> git clone https://github.com/Parzello-Tech/ZelloPOS-Tauri.git
-              </p>
-              <p>
-                <span className="text-[#A3E60D]">$</span> cd ZelloPOS-Tauri
-              </p>
-              <p>
-                <span className="text-[#A3E60D]">$</span> npm install
-              </p>
-              <p>
-                <span className="text-[#A3E60D]">$</span> npm run tauri build
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -282,17 +218,24 @@ export function DownloadPortal() {
               <CardContent>
                 <ol className="space-y-2.5 text-xs text-muted-foreground list-decimal list-inside leading-relaxed">
                   <li>
-                    Unduh <strong className="text-foreground">app-universal-release.apk</strong> (31.25 MB).
+                    Buka halaman ZelloPOS di{" "}
+                    <a
+                      href={APP_INFO.playStoreUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-foreground underline decoration-[#A3E60D] underline-offset-2"
+                    >
+                      Google Play Store
+                    </a>.
                   </li>
                   <li>
-                    Ketuk file APK dan izinkan{" "}
-                    <strong className="text-foreground">Instal dari sumber tidak dikenal</strong> jika diminta.
+                    Ketuk <strong className="text-foreground">Instal</strong> dan tunggu proses pengunduhan selesai.
                   </li>
                   <li>
                     Buka aplikasi ZelloPOS, izinkan akses kamera untuk fitur scan barcode &amp; foto bukti bayar.
                   </li>
                   <li>
-                    Sambungkan printer thermal Bluetooth dari menu <strong className="text-foreground">Hardware</strong>.
+                    Sambungkan printer thermal Bluetooth dari menu <strong className="text-foreground">Cetak &amp; Struk</strong>.
                   </li>
                 </ol>
               </CardContent>
@@ -379,15 +322,13 @@ function ArtifactCard({
   copiedId: string | null;
   onCopy: (id: string, text: string) => void;
 }) {
-  const Icon =
-    item.platform === "windows"
-      ? Monitor
-      : item.platform === "android"
-        ? Smartphone
-        : Laptop;
+  const Icon = item.platform === "windows" ? Monitor : Smartphone;
 
   return (
-    <Card className="flex flex-col justify-between transition-all hover:border-[#A3E60D]/70 hover:shadow-md hover:shadow-[#A3E60D]/5">
+    <Card
+      id={item.id}
+      className="flex flex-col justify-between transition-all hover:border-[#A3E60D]/70 hover:shadow-md hover:shadow-[#A3E60D]/5"
+    >
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between gap-2">
           <div className="flex size-10 items-center justify-center rounded-xl bg-muted text-foreground">
@@ -433,15 +374,15 @@ function ArtifactCard({
               : "border border-border bg-background text-foreground hover:bg-muted"
           )}
         >
-          {item.status === "ready" ? (
+          {item.platform === "android" ? (
             <>
-              <Download className="size-3.5" />
-              Unduh via GitHub Releases
+              <ExternalLink className="size-3.5" />
+              Buka di Google Play
             </>
           ) : (
             <>
-              <GitHubIcon className="size-3.5" />
-              Lihat Source Code
+              <Download className="size-3.5" />
+              Unduh {item.format}
             </>
           )}
         </a>

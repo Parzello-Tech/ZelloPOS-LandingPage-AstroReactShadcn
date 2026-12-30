@@ -1,6 +1,5 @@
 import * as React from "react";
 import { Download, Menu, Moon, Sun, X } from "lucide-react";
-import { GitHubIcon } from "@/components/github-icon";
 import { APP_INFO } from "@/data/zellopos";
 import { cn } from "@/lib/utils";
 
@@ -10,9 +9,9 @@ interface SiteNavbarProps {
 
 const NAV_LINKS = [
   { href: "/#fitur", label: "Fitur" },
+  { href: "/#tampilan", label: "Tampilan" },
   { href: "/#offline-sync", label: "Offline-First" },
   { href: "/#hardware", label: "Hardware" },
-  { href: "/#teknologi", label: "Teknologi" },
   { href: "/download", label: "Download" },
 ];
 
@@ -97,16 +96,6 @@ export function SiteNavbar({ activePath = "/" }: SiteNavbarProps) {
           </button>
 
           <a
-            href={APP_INFO.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Lihat repositori GitHub ZelloPOS-Tauri"
-            className="hidden sm:inline-flex size-9 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-          >
-            <GitHubIcon className="size-4" />
-          </a>
-
-          <a
             href="/download"
             className="hidden sm:inline-flex h-9 items-center gap-2 rounded-lg bg-[#A3E60D] px-4 text-sm font-semibold text-[#284009] shadow-xs hover:bg-[#95d608] transition-all active:scale-[0.98]"
           >
@@ -151,15 +140,6 @@ export function SiteNavbar({ activePath = "/" }: SiteNavbarProps) {
             >
               <Download className="size-4" />
               Unduh ZelloPOS v{APP_INFO.version}
-            </a>
-            <a
-              href={APP_INFO.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border px-4 text-sm font-medium text-foreground hover:bg-muted"
-            >
-              <GitHubIcon className="size-4" />
-              Source Code di GitHub
             </a>
           </div>
         </div>
