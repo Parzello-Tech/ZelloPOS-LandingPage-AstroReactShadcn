@@ -41,8 +41,8 @@ export function DownloadPortal() {
             {(
               [
                 { id: "all", label: isEn ? "All Platforms" : "Semua Platform" },
-                { id: "windows", label: "Windows" },
                 { id: "android", label: "Android (Google Play)" },
+                { id: "windows", label: "Windows" },
               ] as const
             ).map((tab) => (
               <button
@@ -69,7 +69,9 @@ export function DownloadPortal() {
               (d) =>
                 d.recommended &&
                 (filter === "all" || d.platform === filter)
-            ).map((item) => {
+            )
+              .sort((a, b) => (a.platform === "android" ? -1 : b.platform === "android" ? 1 : 0))
+              .map((item) => {
               const isWindows = item.platform === "windows";
               return (
                 <div

@@ -65,16 +65,6 @@ export function SiteFooter() {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <a href="/download#windows" className="text-foreground/80 hover:text-foreground transition-colors">
-                  {t("footer.linkWinInstaller")}
-                </a>
-              </li>
-              <li>
-                <a href="/download#win-portable" className="text-foreground/80 hover:text-foreground transition-colors">
-                  {t("footer.linkWinPortable")}
-                </a>
-              </li>
-              <li>
                 <a
                   href={APP_INFO.playStoreUrl}
                   target="_blank"
@@ -83,6 +73,16 @@ export function SiteFooter() {
                 >
                   {t("footer.linkAndroid")}
                   <ArrowUpRight className="size-3 text-muted-foreground" />
+                </a>
+              </li>
+              <li>
+                <a href="/download#windows" className="text-foreground/80 hover:text-foreground transition-colors">
+                  {t("footer.linkWinInstaller")}
+                </a>
+              </li>
+              <li>
+                <a href="/download#win-portable" className="text-foreground/80 hover:text-foreground transition-colors">
+                  {t("footer.linkWinPortable")}
                 </a>
               </li>
               <li>

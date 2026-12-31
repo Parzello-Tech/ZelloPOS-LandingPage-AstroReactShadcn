@@ -1,19 +1,23 @@
 import * as React from "react";
 import {
   BarChart3,
+  Film,
   LayoutDashboard,
   Maximize2,
   Moon,
+  Pause,
   Play,
   ShoppingCart,
   Sparkles,
+  Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
 import { PosPreviewInteractive } from "@/components/pos-preview-interactive";
 import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-type TabId = "pos" | "dashboard" | "dark" | "profit" | "interactive";
+type TabId = "showcase" | "pos" | "dashboard" | "dark" | "profit" | "interactive";
 
 interface ShowcaseTab {
   id: TabId;
@@ -26,6 +30,19 @@ interface ShowcaseTab {
 }
 
 const TABS: ShowcaseTab[] = [
+  {
+    id: "showcase",
+    label: { id: "Showcase", en: "Showcase" },
+    caption: {
+      id: "Video motion graphics resmi ZelloPOS — lihat alur cepat dari dashboard hingga bayar & cetak struk.",
+      en: "Official ZelloPOS motion graphics showcase — see the fast flow from dashboard to checkout & receipt.",
+    },
+    windowTitle: {
+      id: "ZelloPOS — Showcase Motion Graphics",
+      en: "ZelloPOS — Motion Graphics Showcase",
+    },
+    icon: Film,
+  },
   {
     id: "pos",
     label: { id: "Kasir (POS)", en: "Cashier (POS)" },
@@ -112,13 +129,19 @@ const TABS: ShowcaseTab[] = [
 
 export function AppShowcase() {
   const { lang } = useLang();
-  const [activeTab, setActiveTab] = React.useState<TabId>("pos");
+  const [activeTab, setActiveTab] = React.useState<TabId>("showcase");
   const [lightboxImage, setLightboxImage] = React.useState<{
     src: string;
     alt: string;
     title: string;
   } | null>(null);
   const [videoOpen, setVideoOpen] = React.useState(false);
+  const [videoSrc, setVideoSrc] = React.useState<string>(
+    "/Demo/videos/demo_walkthrough_zellopos.webm"
+  );
+  const [isPlaying, setIsPlaying] = React.useState(true);
+  const [isMuted, setIsMuted] = React.useState(true);
+  const showcaseVideoRef = React.useRef<HTMLVideoElement | null>(null);
 
   const current = TABS.find((t) => t.id === activeTab) ?? TABS[0];
 
@@ -132,6 +155,30 @@ export function AppShowcase() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  const togglePlay = () => {
+    const el = showcaseVideoRef.current;
+    if (!el) return;
+    if (el.paused) {
+      el.play().catch(() => {});
+      setIsPlaying(true);
+    } else {
+      el.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMute = () => {
+    const el = showcaseVideoRef.current;
+    if (!el) return;
+    el.muted = !el.muted;
+    setIsMuted(el.muted);
+  };
+
+  const openVideoModal = (src: string) => {
+    setVideoSrc(src);
+    setVideoOpen(true);
+  };
 
   return (
     <div className="relative mx-auto w-full max-w-5xl">
@@ -172,16 +219,84 @@ export function AppShowcase() {
 
         <button
           type="button"
-          onClick={() => setVideoOpen(true)}
+          onClick={() => openVideoModal("/Demo/videos/demo_walkthrough_zellopos.webm")}
           className="inline-flex items-center gap-1.5 rounded-xl border border-[#A3E60D]/70 bg-[#F2FBE0] px-3.5 py-2 text-xs font-semibold text-[#35530e] shadow-xs hover:bg-[#e8f8c4] transition-colors dark:bg-[#A3E60D]/15 dark:text-[#d7f77f] dark:hover:bg-[#A3E60D]/25"
         >
           <Play className="size-3.5 fill-current" />
-          {lang === "en" ? "Demo Video" : "Video Demo"}
+          {lang === "en" ? "Walkthrough" : "Video Demo"}
         </button>
       </div>
 
       {activeTab === "interactive" ? (
         <PosPreviewInteractive />
+      ) : activeTab === "showcase" ? (
+        <div>
+          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-stone-900/12 dark:shadow-black/55">
+            <div className="flex items-center justify-between gap-3 border-b border-border bg-muted/60 px-4 py-2.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                  <span className="size-2.5 rounded-full bg-rose-400/90" />
+                  <span className="size-2.5 rounded-full bg-amber-400/90" />
+                  <span className="size-2.5 rounded-full bg-[#A3E60D]" />
+                </div>
+                <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground truncate">
+                  <img src="/zellopos-icon.svg" alt="" className="size-4 rounded shrink-0" />
+                  <span className="truncate font-semibold text-foreground">
+                    {current.windowTitle[lang]}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={togglePlay}
+                  aria-label={isPlaying ? "Pause video" : "Play video"}
+                  className="inline-flex size-7 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground hover:text-foreground hover:border-[#A3E60D] transition-colors"
+                >
+                  {isPlaying ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleMute}
+                  aria-label={isMuted ? "Unmute video" : "Mute video"}
+                  className="inline-flex size-7 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground hover:text-foreground hover:border-[#A3E60D] transition-colors"
+                >
+                  {isMuted ? <VolumeX className="size-3.5" /> : <Volume2 className="size-3.5" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openVideoModal("/ZelloPOS-Showcase.mp4")}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border bg-background px-2.5 py-1 text-[11px] font-semibold text-muted-foreground hover:text-foreground hover:border-[#A3E60D] transition-colors"
+                >
+                  <Maximize2 className="size-3" />
+                  <span className="hidden sm:inline">{lang === "en" ? "Fullscreen" : "Layar Penuh"}</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="relative aspect-video w-full bg-white dark:bg-stone-950 overflow-hidden">
+              <video
+                ref={showcaseVideoRef}
+                src="/ZelloPOS-Showcase.mp4"
+                poster="/Demo/screenshots/19_kasir_pos_keranjang.png"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                onClick={togglePlay}
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
+                className="h-full w-full object-cover cursor-pointer"
+              />
+            </div>
+          </div>
+
+          <p className="mt-3 text-center text-xs text-muted-foreground">
+            {current.caption[lang]}
+          </p>
+        </div>
       ) : (
         <div>
           <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-stone-900/12 dark:shadow-black/55">
@@ -286,7 +401,7 @@ export function AppShowcase() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={lang === "en" ? "ZelloPOS walkthrough video" : "Video walkthrough ZelloPOS"}
+          aria-label={lang === "en" ? "ZelloPOS video preview" : "Pratinjau video ZelloPOS"}
           onClick={() => setVideoOpen(false)}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
         >
@@ -297,18 +412,26 @@ export function AppShowcase() {
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 text-white">
               <div>
                 <p className="text-sm font-semibold">
-                  {lang === "en"
-                    ? "Walkthrough Demo Video — ZelloPOS"
-                    : "Video Demo Walkthrough — ZelloPOS"}
+                  {videoSrc.includes("Showcase")
+                    ? lang === "en"
+                      ? "Motion Graphics Showcase — ZelloPOS"
+                      : "Showcase Motion Graphics — ZelloPOS"
+                    : lang === "en"
+                      ? "Walkthrough Demo Video — ZelloPOS"
+                      : "Video Demo Walkthrough — ZelloPOS"}
                 </p>
                 <p className="text-[11px] text-stone-400">
-                  {lang === "en" ? "Parzello Tech Outlet (1280×720)" : "Outlet Parzello Tech (1280×720)"}
+                  {videoSrc.includes("Showcase")
+                    ? "ZelloPOS-Showcase.mp4"
+                    : lang === "en"
+                      ? "Parzello Tech Outlet (1280×720)"
+                      : "Outlet Parzello Tech (1280×720)"}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setVideoOpen(false)}
-                aria-label={lang === "en" ? "Close demo video" : "Tutup video demo"}
+                aria-label={lang === "en" ? "Close video" : "Tutup video"}
                 className="inline-flex size-8 items-center justify-center rounded-lg bg-white/10 text-white hover:bg-white/20 transition-colors"
               >
                 <X className="size-4" />
@@ -316,7 +439,7 @@ export function AppShowcase() {
             </div>
             <div className="bg-black p-2">
               <video
-                src="/Demo/videos/demo_walkthrough_zellopos.webm"
+                src={videoSrc}
                 controls
                 autoPlay
                 playsInline

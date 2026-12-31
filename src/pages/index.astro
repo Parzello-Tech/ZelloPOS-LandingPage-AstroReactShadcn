@@ -71,49 +71,49 @@ import {
         </p>
 
         <!-- All-Platform Download Buttons -->
-        <div class="mt-8 grid grid-cols-1 gap-2.5 sm:grid-cols-3 max-w-2xl mx-auto">
-          <a
-            href="/download#windows"
-            class="group flex items-center justify-between gap-2.5 rounded-xl bg-[#A3E60D] px-4 py-3 text-left text-[#284009] shadow-md shadow-[#A3E60D]/25 hover:bg-[#95d608] transition-all active:scale-[0.98]"
-          >
-            <div class="flex items-center gap-2.5 min-w-0">
-              <WindowsIcon className="size-5 shrink-0" />
-              <div class="min-w-0 leading-tight">
-                <p class="text-sm font-bold truncate" data-i18n="hero.winInstallerTitle">Windows Installer</p>
-                <p class="text-[11px] font-medium opacity-80" data-i18n="hero.winInstallerSub">.EXE Setup · 2.94 MB</p>
-              </div>
-            </div>
-            <Download className="size-4 shrink-0 opacity-80 transition-transform group-hover:translate-y-0.5" />
-          </a>
-
-          <a
-            href="/download#win-portable"
-            class="group flex items-center justify-between gap-2.5 rounded-xl border border-border bg-card px-4 py-3 text-left text-foreground shadow-2xs hover:border-[#A3E60D]/80 hover:bg-muted/60 transition-all active:scale-[0.98]"
-          >
-            <div class="flex items-center gap-2.5 min-w-0">
-              <WindowsIcon className="size-5 shrink-0 text-[#5e8a00] dark:text-[#A3E60D]" />
-              <div class="min-w-0 leading-tight">
-                <p class="text-sm font-bold truncate" data-i18n="hero.winPortableTitle">Windows Portable</p>
-                <p class="text-[11px] font-medium text-muted-foreground" data-i18n="hero.winPortableSub">Tanpa instal · 7.38 MB</p>
-              </div>
-            </div>
-            <Download className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-y-0.5" />
-          </a>
-
+        <div class="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 max-w-2xl mx-auto">
           <a
             href={APP_INFO.playStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="group flex items-center justify-between gap-2.5 rounded-xl border border-border bg-foreground px-4 py-3 text-left text-background shadow-sm hover:opacity-90 transition-all active:scale-[0.98]"
+            class="col-span-2 sm:col-span-1 group flex items-center justify-between gap-2 rounded-xl bg-[#A3E60D] px-4 py-3 text-left text-[#284009] shadow-md shadow-[#A3E60D]/25 hover:bg-[#95d608] transition-all active:scale-[0.98]"
           >
             <div class="flex items-center gap-2.5 min-w-0">
-              <AndroidIcon className="size-5 shrink-0 text-[#A3E60D]" />
+              <AndroidIcon className="size-5 shrink-0" />
               <div class="min-w-0 leading-tight">
                 <p class="text-sm font-bold truncate" data-i18n="hero.androidTitle">Android</p>
-                <p class="text-[11px] font-medium opacity-75" data-i18n="hero.androidSub">Google Play Store</p>
+                <p class="text-[11px] font-medium opacity-80 truncate" data-i18n="hero.androidSub">Google Play Store</p>
               </div>
             </div>
             <ArrowRight className="size-4 shrink-0 opacity-80 transition-transform group-hover:translate-x-0.5" />
+          </a>
+
+          <a
+            href="/download#windows"
+            class="group flex items-center justify-between gap-2 rounded-xl border border-border bg-foreground px-3 sm:px-4 py-3 text-left text-background shadow-sm hover:opacity-90 transition-all active:scale-[0.98]"
+          >
+            <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+              <WindowsIcon className="size-5 shrink-0 text-[#A3E60D]" />
+              <div class="min-w-0 leading-tight">
+                <p class="text-xs sm:text-sm font-bold truncate" data-i18n="hero.winInstallerTitle">Windows Installer</p>
+                <p class="text-[10px] sm:text-[11px] font-medium opacity-75 truncate" data-i18n="hero.winInstallerSub">.EXE Setup · 2.94 MB</p>
+              </div>
+            </div>
+            <Download className="hidden sm:block size-4 shrink-0 opacity-80 transition-transform group-hover:translate-y-0.5" />
+          </a>
+
+          <a
+            href="/download#win-portable"
+            class="group flex items-center justify-between gap-2 rounded-xl border border-border bg-card px-3 sm:px-4 py-3 text-left text-foreground shadow-2xs hover:border-[#A3E60D]/80 hover:bg-muted/60 transition-all active:scale-[0.98]"
+          >
+            <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+              <WindowsIcon className="size-5 shrink-0 text-[#5e8a00] dark:text-[#A3E60D]" />
+              <div class="min-w-0 leading-tight">
+                <p class="text-xs sm:text-sm font-bold truncate" data-i18n="hero.winPortableTitle">Windows Portable</p>
+                <p class="text-[10px] sm:text-[11px] font-medium text-muted-foreground truncate" data-i18n="hero.winPortableSub">Tanpa instal · 7.38 MB</p>
+              </div>
+            </div>
+            <Download className="hidden sm:block size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-y-0.5" />
           </a>
         </div>
 
@@ -491,20 +491,20 @@ import {
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
           <a
-            href="/download"
-            class="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#284009] px-7 text-sm font-bold text-[#e7ffa6] hover:bg-[#1e3107] transition-all dark:bg-[#A3E60D] dark:text-[#284009] dark:hover:bg-[#95d608]"
-          >
-            <Download className="size-4" />
-            <span data-i18n="cta.winBtn">Unduh untuk Windows</span>
-          </a>
-          <a
             href={APP_INFO.playStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#35530e]/25 bg-white/70 px-6 text-sm font-semibold text-[#284009] hover:bg-white transition-all dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/15"
+            class="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#284009] px-7 text-sm font-bold text-[#e7ffa6] hover:bg-[#1e3107] transition-all dark:bg-[#A3E60D] dark:text-[#284009] dark:hover:bg-[#95d608]"
           >
             <AndroidIcon className="size-4" />
             <span data-i18n="cta.playBtn">Google Play Store</span>
+          </a>
+          <a
+            href="/download"
+            class="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#35530e]/25 bg-white/70 px-6 text-sm font-semibold text-[#284009] hover:bg-white transition-all dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/15"
+          >
+            <Download className="size-4" />
+            <span data-i18n="cta.winBtn">Unduh untuk Windows</span>
           </a>
         </div>
       </div>
