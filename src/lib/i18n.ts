@@ -46,16 +46,18 @@ export const TRANSLATIONS = {
     "hero.desc":
       "<strong class=\"text-foreground\">ZelloPOS</strong> adalah aplikasi Point of Sale lintas platform yang <strong class=\"text-foreground\">ringan, cepat, dan offline-first</strong>. Transaksi tetap jalan meski sinyal hilang, dukung printer thermal &amp; barcode kamera, serta sinkronisasi otomatis ke cloud saat kembali online.",
     "hero.winInstallerTitle": "Windows Installer",
-    "hero.winInstallerSub": ".EXE Setup · 2.94 MB",
+    "hero.winInstallerSub": ".EXE Setup · 3.86 MB",
     "hero.winPortableTitle": "Windows Portable",
-    "hero.winPortableSub": "Tanpa instal · 7.38 MB",
+    "hero.winPortableSub": "Tanpa instal · 10.36 MB",
     "hero.androidTitle": "Android",
     "hero.androidSub": "Google Play Store",
-    "hero.otherOption": "Opsi lain: Windows MSI (3.86 MB)",
+    "hero.androidApkTitle": "Android APK",
+    "hero.androidApkSub": ".APK · 42.27 MB",
+    "hero.otherOption": "Opsi lain: Windows MSI (5.18 MB)",
     "hero.offlineNote": "100% Tetap Jalan Offline",
 
     // Highlights bar
-    "hl.1.value": "2.94 MB",
+    "hl.1.value": "3.86 MB",
     "hl.1.desc": "Installer Windows super ringan &amp; cepat dipasang",
     "hl.2.value": "Offline-First",
     "hl.2.desc": "Data tersimpan aman di perangkat saat sinyal hilang",
@@ -142,7 +144,7 @@ export const TRANSLATIONS = {
     "tech.subtitle":
       "Dibangun dengan teknologi modern pilihan agar tetap responsif di perangkat kasir standar.",
     "tech.1.title": "Tauri v2",
-    "tech.1.desc": "Aplikasi native super ringan (2.94 MB)",
+    "tech.1.desc": "Aplikasi native super ringan (3.86 MB)",
     "tech.2.title": "SQLite Lokal",
     "tech.2.desc": "Tetap jalan cepat meski tanpa internet",
     "tech.3.title": "Supabase Cloud",
@@ -160,7 +162,7 @@ export const TRANSLATIONS = {
     "dl.badge": "Pusat Unduhan · Rilis v0.1.0",
     "dl.title": "Unduh ZelloPOS",
     "dl.subtitle":
-      "Pilih paket instalasi sesuai perangkat kasir Anda. Semua build menyimpan data lokal sehingga tetap lancar saat offline.",
+      "Pilih paket sesuai perangkat kasir Anda. Semua build mendukung mode offline.",
     "dl.tag1": "Tauri v2 Native",
   },
   en: {
@@ -203,16 +205,18 @@ export const TRANSLATIONS = {
     "hero.desc":
       "<strong class=\"text-foreground\">ZelloPOS</strong> is a cross-platform Point of Sale app that is <strong class=\"text-foreground\">lightweight, fast, and offline-first</strong>. Keep selling even when the connection drops, print thermal receipts &amp; scan barcodes, and automatically sync to the cloud once back online.",
     "hero.winInstallerTitle": "Windows Installer",
-    "hero.winInstallerSub": ".EXE Setup · 2.94 MB",
+    "hero.winInstallerSub": ".EXE Setup · 3.86 MB",
     "hero.winPortableTitle": "Windows Portable",
-    "hero.winPortableSub": "No install · 7.38 MB",
+    "hero.winPortableSub": "No install · 10.36 MB",
     "hero.androidTitle": "Android",
     "hero.androidSub": "Google Play Store",
-    "hero.otherOption": "Other option: Windows MSI (3.86 MB)",
+    "hero.androidApkTitle": "Android APK",
+    "hero.androidApkSub": ".APK · 42.27 MB",
+    "hero.otherOption": "Other option: Windows MSI (5.18 MB)",
     "hero.offlineNote": "100% Works Offline",
 
     // Highlights bar
-    "hl.1.value": "2.94 MB",
+    "hl.1.value": "3.86 MB",
     "hl.1.desc": "Ultra-light Windows installer that sets up in seconds",
     "hl.2.value": "Offline-First",
     "hl.2.desc": "Data stays safely stored on your device when offline",
@@ -299,7 +303,7 @@ export const TRANSLATIONS = {
     "tech.subtitle":
       "Crafted with carefully chosen modern tools to stay responsive on everyday cashier hardware.",
     "tech.1.title": "Tauri v2",
-    "tech.1.desc": "Ultra-light native app (2.94 MB)",
+    "tech.1.desc": "Ultra-light native app (3.86 MB)",
     "tech.2.title": "Local SQLite",
     "tech.2.desc": "Stays blazing fast even offline",
     "tech.3.title": "Supabase Cloud",
@@ -317,7 +321,7 @@ export const TRANSLATIONS = {
     "dl.badge": "Download Center · Release v0.1.0",
     "dl.title": "Download ZelloPOS",
     "dl.subtitle":
-      "Pick the right package for your register device. Every build stores data locally so you stay productive offline.",
+      "Choose a package for your device. Every build works offline.",
     "dl.tag1": "Tauri v2 Native",
   },
 } as const;
