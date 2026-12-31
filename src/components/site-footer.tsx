@@ -8,8 +8,8 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-muted/30">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-5 space-y-4">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-12 md:gap-10">
+          <div className="col-span-2 md:col-span-5 space-y-4">
             <a href="/" className="inline-flex items-center gap-2.5 font-bold tracking-tight">
               <img
                 src="/zellopos-icon.svg"
@@ -31,7 +31,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="md:col-span-2 space-y-3">
+          <div className="col-span-1 md:col-span-2 space-y-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {t("footer.colProduct")}
             </h4>
@@ -59,7 +59,7 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
+          <div className="col-span-1 md:col-span-3 space-y-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {t("footer.colDownloads")}
             </h4>
@@ -93,7 +93,7 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div className="md:col-span-2 space-y-3">
+          <div className="col-span-2 md:col-span-2 space-y-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {t("footer.colRelease")}
             </h4>

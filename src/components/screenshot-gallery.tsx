@@ -119,7 +119,7 @@ export function ScreenshotGallery() {
 
   return (
     <>
-      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-5">
         {GALLERY_ITEMS.map((item, idx) => (
           <article
             key={item.id}
@@ -142,14 +142,14 @@ export function ScreenshotGallery() {
               </span>
             </button>
 
-            <div className="flex flex-1 flex-col p-5">
-              <span className="inline-flex w-fit items-center rounded-full border border-[#A3E60D]/60 bg-[#F2FBE0] px-2.5 py-0.5 text-[10px] font-semibold text-[#35530e] dark:bg-[#A3E60D]/15 dark:text-[#d7f77f]">
+            <div className="flex flex-1 flex-col p-3.5 sm:p-5">
+              <span className="inline-flex w-fit items-center rounded-full border border-[#A3E60D]/60 bg-[#F2FBE0] px-2 sm:px-2.5 py-0.5 text-[10px] font-semibold text-[#35530e] dark:bg-[#A3E60D]/15 dark:text-[#d7f77f]">
                 {item.badge[lang]}
               </span>
-              <h3 className="mt-2.5 text-base font-bold tracking-tight text-foreground">
+              <h3 className="mt-2 sm:mt-2.5 text-sm sm:text-base font-bold tracking-tight text-foreground">
                 {item.title[lang]}
               </h3>
-              <p className="mt-1.5 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              <p className="mt-1 sm:mt-1.5 text-[11px] sm:text-sm text-muted-foreground leading-relaxed">
                 {item.description[lang]}
               </p>
             </div>
