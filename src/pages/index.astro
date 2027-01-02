@@ -89,45 +89,48 @@ import {
           </a>
 
           <a
-            href="/File/ZelloPOS_0.1.0_android-universal.apk"
-            download="ZelloPOS_0.1.0_android-universal.apk"
+            href={`${APP_INFO.latestReleaseDownloadBase}/ZelloPOS_${APP_INFO.version}_android-universal.apk`}
+            rel="noopener noreferrer"
+            download={`ZelloPOS_${APP_INFO.version}_android-universal.apk`}
             class="group flex items-center justify-between gap-2 rounded-xl border border-[#A3E60D]/60 bg-[#F2FBE0] px-3 sm:px-4 py-3 text-left text-[#284009] shadow-2xs hover:bg-[#e7f7c8] dark:border-[#A3E60D]/40 dark:bg-[#A3E60D]/15 dark:text-[#d7f77f] dark:hover:bg-[#A3E60D]/25 transition-all active:scale-[0.98]"
           >
             <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
               <AndroidIcon className="size-5 shrink-0 text-[#4a7005] dark:text-[#A3E60D]" />
               <div class="min-w-0 leading-tight">
                 <p class="text-xs sm:text-sm font-bold truncate" data-i18n="hero.androidApkTitle">Android APK</p>
-                <p class="text-[10px] sm:text-[11px] font-medium opacity-80 truncate" data-i18n="hero.androidApkSub">.APK · 42.27 MB</p>
+                <p class="text-[10px] sm:text-[11px] font-medium opacity-80 truncate" data-i18n="hero.androidApkSub">.APK · 42.51 MB</p>
               </div>
             </div>
             <Download className="hidden sm:block size-4 shrink-0 opacity-80 transition-transform group-hover:translate-y-0.5" />
           </a>
 
           <a
-            href="/File/ZelloPOS_0.1.0_x64-setup.exe"
-            download="ZelloPOS_0.1.0_x64-setup.exe"
+            href={`${APP_INFO.latestReleaseDownloadBase}/ZelloPOS_${APP_INFO.version}_x64-setup.exe`}
+            rel="noopener noreferrer"
+            download={`ZelloPOS_${APP_INFO.version}_x64-setup.exe`}
             class="group flex items-center justify-between gap-2 rounded-xl border border-border bg-foreground px-3 sm:px-4 py-3 text-left text-background shadow-sm hover:opacity-90 transition-all active:scale-[0.98]"
           >
             <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
               <WindowsIcon className="size-5 shrink-0 text-[#A3E60D]" />
               <div class="min-w-0 leading-tight">
                 <p class="text-xs sm:text-sm font-bold truncate" data-i18n="hero.winInstallerTitle">Windows Installer</p>
-                <p class="text-[10px] sm:text-[11px] font-medium opacity-75 truncate" data-i18n="hero.winInstallerSub">.EXE Setup · 3.86 MB</p>
+                <p class="text-[10px] sm:text-[11px] font-medium opacity-75 truncate" data-i18n="hero.winInstallerSub">.EXE Setup · 4.68 MB</p>
               </div>
             </div>
             <Download className="hidden sm:block size-4 shrink-0 opacity-80 transition-transform group-hover:translate-y-0.5" />
           </a>
 
           <a
-            href="/File/ZelloPOS_0.1.0_x64-portable.exe"
-            download="ZelloPOS_0.1.0_x64-portable.exe"
+            href={`${APP_INFO.latestReleaseDownloadBase}/ZelloPOS_${APP_INFO.version}_x64-portable.exe`}
+            rel="noopener noreferrer"
+            download={`ZelloPOS_${APP_INFO.version}_x64-portable.exe`}
             class="group flex items-center justify-between gap-2 rounded-xl border border-border bg-card px-3 sm:px-4 py-3 text-left text-foreground shadow-2xs hover:border-[#A3E60D]/80 hover:bg-muted/60 transition-all active:scale-[0.98]"
           >
             <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
               <WindowsIcon className="size-5 shrink-0 text-[#5e8a00] dark:text-[#A3E60D]" />
               <div class="min-w-0 leading-tight">
                 <p class="text-xs sm:text-sm font-bold truncate" data-i18n="hero.winPortableTitle">Windows Portable</p>
-                <p class="text-[10px] sm:text-[11px] font-medium text-muted-foreground truncate" data-i18n="hero.winPortableSub">Tanpa instal · 10.36 MB</p>
+                <p class="text-[10px] sm:text-[11px] font-medium text-muted-foreground truncate" data-i18n="hero.winPortableSub">Tanpa instal · 12.39 MB</p>
               </div>
             </div>
             <Download className="hidden sm:block size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-y-0.5" />
@@ -136,12 +139,13 @@ import {
 
         <div class="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
           <a
-            href="/File/ZelloPOS_0.1.0_x64_en-US.msi"
-            download="ZelloPOS_0.1.0_x64_en-US.msi"
+            href={`${APP_INFO.latestReleaseDownloadBase}/ZelloPOS_${APP_INFO.version}_x64_en-US.msi`}
+            rel="noopener noreferrer"
+            download={`ZelloPOS_${APP_INFO.version}_x64_en-US.msi`}
             class="hover:text-foreground transition-colors underline decoration-border underline-offset-4 hover:decoration-[#A3E60D]"
             data-i18n="hero.otherOption"
           >
-            Opsi lain: Windows MSI (5.18 MB)
+            Opsi lain: Windows MSI (6.25 MB)
           </a>
           <span class="hidden sm:inline text-border">•</span>
           <span class="inline-flex items-center gap-1.5">
