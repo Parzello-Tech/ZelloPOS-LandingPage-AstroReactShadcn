@@ -7,16 +7,79 @@ import { cn } from "@/lib/utils";
 
 type TabFilter = "all" | "windows" | "android";
 
+type GitHubAsset = {
+  name: string;
+  size: number;
+  browser_download_url: string;
+};
+
+type GitHubRelease = {
+  tag_name?: string;
+  assets?: GitHubAsset[];
+};
+
+function formatBytesToMB(bytes: number): string {
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function matchReleaseAsset(itemId: string, assets: GitHubAsset[]): GitHubAsset | undefined {
+  switch (itemId) {
+    case "win-nsis":
+      return assets.find((a) => a.name.endsWith("-setup.exe") && !a.name.endsWith(".sig"));
+    case "win-msi":
+      return assets.find((a) => a.name.endsWith(".msi") && !a.name.endsWith(".sig"));
+    case "win-portable":
+      return assets.find((a) => a.name.toLowerCase().includes("portable") && a.name.endsWith(".exe"));
+    case "android-apk":
+      return assets.find((a) => a.name.endsWith(".apk"));
+    default:
+      return undefined;
+  }
+}
+
 export function DownloadPortal() {
   const { lang } = useLang();
   const isEn = lang === "en";
   const [filter, setFilter] = React.useState<TabFilter>("all");
+  const [downloads, setDownloads] = React.useState<DownloadItem[]>(DOWNLOADS);
+  const [latestVersion, setLatestVersion] = React.useState<string>(APP_INFO.version);
+
+  React.useEffect(() => {
+    let active = true;
+    fetch(APP_INFO.latestReleaseApi)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: GitHubRelease | null) => {
+        if (!active || !data?.assets?.length) return;
+        const assets = data.assets;
+        if (data.tag_name) {
+          setLatestVersion(data.tag_name.replace(/^v/i, ""));
+        }
+        setDownloads(
+          DOWNLOADS.map((item) => {
+            const asset = matchReleaseAsset(item.id, assets);
+            if (!asset) return item;
+            return {
+              ...item,
+              filename: asset.name,
+              size: formatBytesToMB(asset.size),
+              downloadUrl: asset.browser_download_url,
+            };
+          })
+        );
+      })
+      .catch(() => {
+        // Fallback ke daftar statis DOWNLOADS jika API GitHub tidak dapat diakses.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const showAndroid = filter === "all" || filter === "android";
   const showWindows = filter === "all" || filter === "windows";
 
-  const androidItems = DOWNLOADS.filter((item) => item.platform === "android");
-  const windowsItems = DOWNLOADS.filter((item) => item.platform === "windows");
+  const androidItems = downloads.filter((item) => item.platform === "android");
+  const windowsItems = downloads.filter((item) => item.platform === "windows");
 
   return (
     <div className="space-y-10">
@@ -109,7 +172,7 @@ export function DownloadPortal() {
           <h3 className="text-sm font-semibold text-foreground">
             {isEn ? "Release Notes" : "Catatan Rilis"}
           </h3>
-          <Badge variant="lime">v{APP_INFO.version}</Badge>
+          <Badge variant="lime">v{latestVersion}</Badge>
         </div>
         <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
           {CHANGELOG_V010.map((entry) => (
@@ -133,8 +196,7 @@ export function DownloadPortal() {
 }
 
 function DownloadRow({ item, isEn }: { item: DownloadItem; isEn: boolean }) {
-  const isLocalFile = item.downloadUrl.startsWith("/");
-  const isPlayStore = item.platform === "android" && !isLocalFile;
+  const isPlayStore = item.downloadUrl.includes("play.google.com");
   const meta = isPlayStore
     ? "Google Play · Universal"
     : `${item.format} · ${item.size} · ${item.arch.split(" ")[0]}`;
@@ -158,9 +220,9 @@ function DownloadRow({ item, isEn }: { item: DownloadItem; isEn: boolean }) {
 
       <a
         href={item.downloadUrl}
-        {...(isLocalFile
-          ? { download: item.filename }
-          : { target: "_blank", rel: "noopener noreferrer" })}
+        {...(isPlayStore
+          ? { target: "_blank", rel: "noopener noreferrer" }
+          : { download: item.filename, rel: "noopener noreferrer" })}
         className={cn(
           "inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl px-4 text-xs font-bold transition-all active:scale-[0.98]",
           item.recommended

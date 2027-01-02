@@ -1,12 +1,15 @@
 export const APP_INFO = {
   name: "ZelloPOS",
   tagline: "Kasir Cepat, Tetap Jalan Tanpa Internet",
-  version: "0.1.0",
+  version: "2.0.0",
   identifier: "com.parzello.pos",
   publisher: "Parzello Tech",
   playStoreUrl: "https://play.google.com/store/apps/details?id=com.parzello.pos_mobile",
   repoUrl: "https://github.com/Parzello-Tech/ZelloPOS-Tauri",
   releasesUrl: "https://github.com/Parzello-Tech/ZelloPOS-Tauri/releases",
+  latestReleaseApi: "https://api.github.com/repos/Parzello-Tech/ZelloPOS-Tauri/releases/latest",
+  latestReleaseDownloadBase:
+    "https://github.com/Parzello-Tech/ZelloPOS-Tauri/releases/latest/download",
   receiptDemoUrl: "https://parzello-pos.vercel.app/receipt/",
 };
 
@@ -32,15 +35,15 @@ export const DOWNLOADS: DownloadItem[] = [
     platform: "windows",
     title: "Windows Installer (NSIS)",
     subtitle: "Paling direkomendasikan untuk PC kasir Windows",
-    filename: "ZelloPOS_0.1.0_x64-setup.exe",
-    size: "3.86 MB",
+    filename: "ZelloPOS_2.0.0_x64-setup.exe",
+    size: "4.69 MB",
     arch: "x64 (64-bit)",
     recommended: true,
     format: ".EXE Setup",
     description:
       "Installer ringan dengan wizard cepat, shortcut desktop & Start Menu otomatis, serta mudah diperbarui.",
-    pathInRepo: "public/File/ZelloPOS_0.1.0_x64-setup.exe",
-    downloadUrl: "/File/ZelloPOS_0.1.0_x64-setup.exe",
+    pathInRepo: "releases/latest/download/ZelloPOS_2.0.0_x64-setup.exe",
+    downloadUrl: `${APP_INFO.latestReleaseDownloadBase}/ZelloPOS_2.0.0_x64-setup.exe`,
     status: "ready",
   },
   {
@@ -48,14 +51,14 @@ export const DOWNLOADS: DownloadItem[] = [
     platform: "windows",
     title: "Windows MSI Package",
     subtitle: "Cocok untuk deployment massal & IT admin toko",
-    filename: "ZelloPOS_0.1.0_x64_en-US.msi",
-    size: "5.18 MB",
+    filename: "ZelloPOS_2.0.0_x64_en-US.msi",
+    size: "6.27 MB",
     arch: "x64 (64-bit)",
     format: ".MSI",
     description:
       "Paket installer standar Microsoft Installer untuk instalasi terkontrol di banyak komputer cabang.",
-    pathInRepo: "public/File/ZelloPOS_0.1.0_x64_en-US.msi",
-    downloadUrl: "/File/ZelloPOS_0.1.0_x64_en-US.msi",
+    pathInRepo: "releases/latest/download/ZelloPOS_2.0.0_x64_en-US.msi",
+    downloadUrl: `${APP_INFO.latestReleaseDownloadBase}/ZelloPOS_2.0.0_x64_en-US.msi`,
     status: "ready",
   },
   {
@@ -63,14 +66,14 @@ export const DOWNLOADS: DownloadItem[] = [
     platform: "windows",
     title: "Windows Portable",
     subtitle: "Jalankan langsung tanpa proses instalasi",
-    filename: "ZelloPOS_0.1.0_x64-portable.exe",
-    size: "10.36 MB",
+    filename: "ZelloPOS_2.0.0_x64-portable.exe",
+    size: "12.39 MB",
     arch: "x64 (64-bit)",
     format: "Portable .EXE",
     description:
       "File eksekusi tunggal yang dapat langsung dijalankan dari folder lokal maupun flashdisk untuk uji coba cepat.",
-    pathInRepo: "public/File/ZelloPOS_0.1.0_x64-portable.exe",
-    downloadUrl: "/File/ZelloPOS_0.1.0_x64-portable.exe",
+    pathInRepo: "releases/latest/download/ZelloPOS_2.0.0_x64-portable.exe",
+    downloadUrl: `${APP_INFO.latestReleaseDownloadBase}/ZelloPOS_2.0.0_x64-portable.exe`,
     status: "ready",
   },
   {
@@ -94,14 +97,14 @@ export const DOWNLOADS: DownloadItem[] = [
     platform: "android",
     title: "Android APK (Direct)",
     subtitle: "Instal manual tanpa Google Play Store",
-    filename: "ZelloPOS_0.1.0_android-universal.apk",
-    size: "42.27 MB",
+    filename: "ZelloPOS_2.0.0_android-universal.apk",
+    size: "42.51 MB",
     arch: "Universal (ARM64 / ARMv7)",
     format: ".APK",
     description:
       "File instalasi langsung (sideload) untuk perangkat Android kasir atau tablet yang tidak menggunakan Google Play Store.",
-    pathInRepo: "public/File/ZelloPOS_0.1.0_android-universal.apk",
-    downloadUrl: "/File/ZelloPOS_0.1.0_android-universal.apk",
+    pathInRepo: "releases/latest/download/ZelloPOS_2.0.0_android-universal.apk",
+    downloadUrl: `${APP_INFO.latestReleaseDownloadBase}/ZelloPOS_2.0.0_android-universal.apk`,
     status: "ready",
   },
 ];
@@ -133,9 +136,9 @@ export const CHANGELOG_V010 = [
   },
   {
     tag: "Build",
-    title: "Rilis Lintas Platform v0.1.0",
+    title: "Rilis Lintas Platform v2.0.0",
     detail:
-      "Tersedia installer Windows NSIS (3.86 MB), MSI (5.18 MB), Portable EXE (10.36 MB), dan Android Universal APK (42.27 MB).",
+      "Tersedia installer Windows NSIS (4.69 MB), MSI (6.27 MB), Portable EXE (12.39 MB), dan Android Universal APK (42.51 MB) via GitHub Releases.",
   },
 ];
 
